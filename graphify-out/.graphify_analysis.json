@@ -1,0 +1,298 @@
+{
+  "communities": {
+    "0": [
+      "index_html_acceso_png",
+      "index_html_appstore",
+      "index_html_caballero_gif",
+      "index_html_carrito_png",
+      "index_html_discord",
+      "index_html_dragon_png",
+      "index_html_elder_black",
+      "index_html_facebook",
+      "index_html_font_awesome",
+      "index_html_googleplay",
+      "index_html_instagram",
+      "index_html_style_css",
+      "index_html_twitter",
+      "index_html_youtube",
+      "login_html_index_html",
+      "login_html_volver_flecha",
+      "robots_txt_sitemap",
+      "wukong_jpg_wukong"
+    ],
+    "1": [
+      "index_index",
+      "login_login",
+      "nintendo_disney_illusion_island",
+      "nintendo_doom",
+      "nintendo_nintendo",
+      "nintendo_pokemon_violet",
+      "nintendo_tloz_breath_of_the_wild",
+      "xbox_call_of_duty_black_ops_6",
+      "xbox_gears_of_war_4",
+      "xbox_halo_5",
+      "xbox_space_marine_2",
+      "xbox_starfield",
+      "xbox_xbox"
+    ],
+    "2": [
+      "mantenimiento_contacto",
+      "mantenimiento_estamos_en_mantenimiento",
+      "mantenimiento_mantenimiento",
+      "mantenimiento_politica_de_privacidad",
+      "mantenimiento_programa_de_afiliacion",
+      "mantenimiento_proximas_salidas",
+      "mantenimiento_reservas",
+      "mantenimiento_soporte_24_7",
+      "mantenimiento_tendencias",
+      "mantenimiento_terminos_y_condiciones"
+    ],
+    "3": [
+      "playstation_cyberpunk_2077",
+      "playstation_ea_sports_fc_25",
+      "playstation_final_fantasy_xvi",
+      "playstation_god_of_war_ragnarok",
+      "playstation_playstation",
+      "playstation_red_dead_redemption_2",
+      "playstation_spider_man_2",
+      "portada_skyrim_jpg_skyrim",
+      "rainbow_six_siege_jpg_rainbow_six_siege"
+    ],
+    "4": [
+      "stalker_jpg",
+      "starfield_game_hd_scaled_1_jpg",
+      "super_mario_bros_wonder_jpg",
+      "the_legend_of_zelda_breath_of_the_wild_jpg",
+      "volver_flecha_png",
+      "warhammer_40000_space_marine_2_jpg"
+    ],
+    "5": [
+      "kratos_png_kratos",
+      "marvel_s_spider_man_2_jpg_spider_man_2",
+      "nintendo_little_nightmares_i_ii",
+      "pokemon_violet_violet_jpg_pokemon_violet",
+      "xbox_hellblade_2"
+    ],
+    "6": [
+      "index_html_login_html",
+      "index_html_nintendo_html",
+      "index_html_xbox_html",
+      "robots_txt_googlebot"
+    ],
+    "7": [
+      "fondo_login_jpg_fondo_login",
+      "fondo_pagina_jpg_fondo_pagina",
+      "fondo_parallax_jpg_fondo_parallax"
+    ],
+    "8": [
+      "fondo_nintendo_jpg_fondo_nintendo",
+      "fondo_play_jpg_fondo_play",
+      "fondo_xbox_jpg_fondo_xbox"
+    ],
+    "9": [
+      "agents_md_graph_report_md",
+      "agents_md_graphify",
+      "agents_md_wiki_index_md"
+    ],
+    "10": [
+      "login_html_logo_empresa",
+      "navidad_gif_navidad"
+    ],
+    "11": [
+      "elden_ring_jpeg_elden_ring"
+    ],
+    "12": [
+      "nintendo_nintendo_page"
+    ],
+    "13": [
+      "playstation_playstation_page"
+    ],
+    "14": [
+      "xbox_xbox_page"
+    ]
+  },
+  "cohesion": {
+    "0": 0.11,
+    "1": 0.19,
+    "2": 0.2,
+    "3": 0.25,
+    "4": 0.53,
+    "5": 0.4,
+    "6": 0.5,
+    "7": 0.67,
+    "8": 0.67,
+    "9": 0.67,
+    "10": 1.0,
+    "11": 1.0,
+    "12": 1.0,
+    "13": 1.0,
+    "14": 1.0
+  },
+  "gods": [
+    {
+      "id": "index_html_elder_black",
+      "label": "Elder Black",
+      "degree": 24
+    },
+    {
+      "id": "mantenimiento_mantenimiento",
+      "label": "Mantenimiento",
+      "degree": 16
+    },
+    {
+      "id": "playstation_playstation",
+      "label": "PlayStation",
+      "degree": 13
+    },
+    {
+      "id": "nintendo_nintendo",
+      "label": "Nintendo",
+      "degree": 11
+    },
+    {
+      "id": "xbox_xbox",
+      "label": "Xbox",
+      "degree": 11
+    },
+    {
+      "id": "robots_txt_googlebot",
+      "label": "Googlebot",
+      "degree": 5
+    },
+    {
+      "id": "volver_flecha_png",
+      "label": "Volver Flecha Image",
+      "degree": 5
+    },
+    {
+      "id": "index_index",
+      "label": "Index",
+      "degree": 4
+    },
+    {
+      "id": "login_login",
+      "label": "Login",
+      "degree": 4
+    },
+    {
+      "id": "xbox_hellblade_2",
+      "label": "Hellblade 2",
+      "degree": 4
+    }
+  ],
+  "surprises": [
+    {
+      "source": "Elder Black",
+      "target": "Kratos",
+      "source_files": [
+        "index.html",
+        "Imagenes/kratos.png"
+      ],
+      "confidence": "INFERRED",
+      "relation": "conceptually_related_to",
+      "why": "inferred connection - not explicitly stated in source; crosses file types (image ↔ doc); connects across different repos/directories; bridges separate communities; peripheral node `Kratos` unexpectedly reaches hub `Elder Black`"
+    },
+    {
+      "source": "Elder Black",
+      "target": "Wukong",
+      "source_files": [
+        "index.html",
+        "Imagenes/wukong.jpg"
+      ],
+      "confidence": "INFERRED",
+      "relation": "conceptually_related_to",
+      "why": "inferred connection - not explicitly stated in source; crosses file types (doc ↔ image); connects across different repos/directories; peripheral node `Wukong` unexpectedly reaches hub `Elder Black`"
+    },
+    {
+      "source": "Hellblade 2",
+      "target": "Kratos",
+      "source_files": [
+        "Xbox/Xbox.html",
+        "Imagenes/kratos.png"
+      ],
+      "confidence": "INFERRED",
+      "relation": "conceptually_related_to",
+      "why": "inferred connection - not explicitly stated in source; crosses file types (image ↔ doc); connects across different repos/directories"
+    },
+    {
+      "source": "Marvel's Spider-Man 2",
+      "target": "Hellblade 2",
+      "source_files": [
+        "Imagenes/marvel-s-spider-man-2.jpg",
+        "Xbox/Xbox.html"
+      ],
+      "confidence": "INFERRED",
+      "relation": "conceptually_related_to",
+      "why": "inferred connection - not explicitly stated in source; crosses file types (image ↔ doc); connects across different repos/directories"
+    },
+    {
+      "source": "Logo__Empresa.png",
+      "target": "Navidad",
+      "source_files": [
+        "Login/Login.html",
+        "Imagenes/navidad.gif"
+      ],
+      "confidence": "INFERRED",
+      "relation": "conceptually_related_to",
+      "why": "inferred connection - not explicitly stated in source; crosses file types (image ↔ doc); connects across different repos/directories"
+    }
+  ],
+  "tokens": {
+    "input": 661898,
+    "output": 19472
+  },
+  "labels": {
+    "0": "Homepage Assets & Links",
+    "1": "Game Pages & Cross-Platform Nav",
+    "2": "Maintenance Page Sections",
+    "3": "PlayStation Game Catalog",
+    "4": "Game Covers & UI Elements",
+    "5": "Characters & Niche Games",
+    "6": "Cross-Page Navigation",
+    "7": "Homepage Backgrounds",
+    "8": "Platform Backgrounds",
+    "9": "Graphify Agent Config",
+    "10": "Brand Assets",
+    "11": "Elden Ring",
+    "12": "Nintendo Page",
+    "13": "PlayStation Page",
+    "14": "Xbox Page"
+  },
+  "questions": [
+    {
+      "type": "ambiguous_edge",
+      "question": "What is the exact relationship between `S.T.A.L.K.E.R. Image` and `Volver Flecha Image`?",
+      "why": "Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low."
+    },
+    {
+      "type": "ambiguous_edge",
+      "question": "What is the exact relationship between `Starfield Game HD Image` and `Volver Flecha Image`?",
+      "why": "Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low."
+    },
+    {
+      "type": "ambiguous_edge",
+      "question": "What is the exact relationship between `Super Mario Bros. Wonder Image` and `Volver Flecha Image`?",
+      "why": "Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low."
+    },
+    {
+      "type": "ambiguous_edge",
+      "question": "What is the exact relationship between `The Legend of Zelda: Breath of the Wild Image` and `Volver Flecha Image`?",
+      "why": "Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low."
+    },
+    {
+      "type": "ambiguous_edge",
+      "question": "What is the exact relationship between `Volver Flecha Image` and `Warhammer 40,000 Space Marine 2 Image`?",
+      "why": "Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Elder Black` connect `Homepage Assets & Links` to `Maintenance Page Sections`, `PlayStation Game Catalog`, `Characters & Niche Games`, `Cross-Page Navigation`, `Brand Assets`?",
+      "why": "High betweenness centrality (0.377) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Mantenimiento` connect `Maintenance Page Sections` to `Homepage Assets & Links`, `Game Pages & Cross-Platform Nav`, `PlayStation Game Catalog`, `Cross-Page Navigation`?",
+      "why": "High betweenness centrality (0.258) - this node is a cross-community bridge."
+    }
+  ]
+}

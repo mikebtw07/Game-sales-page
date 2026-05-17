@@ -1,0 +1,254 @@
+html, body {
+    height: 100%;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Roboto Slab", serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+main {
+    flex: 1;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+.article{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 30%;
+    max-width: 350px;
+    height: 235px;
+    max-height: 235px;
+    box-shadow: 10px 10px 15px black;
+    background-color: rgba(128, 128, 128, 0.285);
+    padding: 2px;
+    border-radius: 10px;
+    transition: all 0.4s ease;
+    z-index: 1;
+}
+
+.article img{
+    border-radius: 10px;
+    max-height: 200px;
+}
+.imagen{
+    transition: opacity 0.5s ease;
+}
+.article:hover{
+    transform: scale(1.1);
+    cursor: pointer;
+    padding: 0;
+    height: 180px;
+   transition: all 0.6s ease;
+}
+
+.gif{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.article:hover .description p{
+    display: none;
+}
+
+.article:hover .description h3{
+    padding-left: 50px;
+    vertical-align: middle;
+    margin: 0;
+    transition: all 0.4s ease;
+}
+
+.article:hover .imagen{
+    opacity: 0;
+}
+.article:hover .gif{
+    opacity: 1;
+}
+
+.description{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    color: rgb(227, 227, 227);
+    font-size: 1.4rem;
+
+}
+.description h3{
+    margin: 3px 0;
+    transition: all 0.4s ease;
+}
+.description p{
+    margin: 3px 0;
+    transition: all 0.7s ease;
+
+}
+
+.footer1{
+    display: flex;
+    flex-wrap: wrap;
+    position: relative;
+    justify-content: space-around;
+    box-shadow: 0 -10px 8px #0D070A;
+    background-color: #0D070A;
+    color: white;
+    font-size: 1.5rem;
+   padding-top: 29px;
+
+}
+.container__footer1{
+    display: flex;
+    min-width: 231px;
+    flex-direction: column;
+    justify-content: space-around;
+}
+.container__footer2{
+    display: flex;
+    min-width: 357.5px;
+    flex-direction: column;
+    justify-content: space-around;
+}
+.footer1 img{
+    width: 200px;
+    min-width: 200px;
+}
+
+.container__contacto__links{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.contacto__links:hover{
+    transition: all 0.3s ease;
+    color: #3B5061;
+}
+.container__redes__links{
+    display: flex;
+    gap: 50px;
+}
+.redes__links{
+    font-size: 30px;
+}
+.instagram:hover{
+    color: #e1306c;
+    transition: all 0.5s ease;
+
+}
+.twitter:hover{
+    color: #525252;
+    transition: all 0.5s ease;
+
+}
+.youtube:hover{
+    color: #c4302b;
+    transition: all 0.5s ease;
+
+}
+.facebook:hover{
+    color: #1877f2;
+    transition: all 0.5s ease;
+}
+.discord:hover{
+    color: #5865f2;
+    transition: all 0.5s ease;
+
+}
+.container__apps__links{
+    display: flex;
+    gap: 10px;
+}
+.apps__links{
+    border-radius: 20px;
+    border: 2px solid #3B5061;
+    padding: 10px 15px;
+}
+.apps__links:hover{
+    color: #3B5061;
+    background-color: #f0f9ff20;
+    transition: all 0.4s ease;
+}
+.footer1 img{
+    display: flex;
+}
+
+.footer2{
+    display: flex;
+    min-width: 344px;
+    flex-direction: column;
+    background-color: #0D070A;
+}
+.hr__footer{
+    color: white;
+    width: 90%;
+}
+.footer2 div{
+    color: white;
+    padding-left: 10%;
+}
+@media all and (hover:none) and (pointer:coarse) {
+    
+    .article {
+        width: 300px;
+        max-width: 100%;
+        height: auto;
+    }
+    .description{
+        font-size: 12px;
+    }
+
+    .footer1 {
+        flex-direction: column;
+        font-size: 15px;
+        gap: 10px;
+    }
+    .container__footer1{
+        text-align: center;
+    }
+    .container__redes__links{
+        justify-content: center;
+        gap: 18px;
+    }
+    .redes__links{
+        font-size: 25px;
+    }
+    
+    .container__apps__links{
+       justify-content: center;
+    }
+    
+    .redes__links{
+        width: 15px;
+    }
+
+    .footer1 img {
+        display: none;
+    }
+}
+@media (min-width: 1979px){
+    .article{
+        max-width: 350px;
+        min-width: 330px;
+        height: 235px;
+        max-height: 235px;  
+    }
+}
+
+@media (pointer: fine){
+    .article{
+        max-width: 350px;
+        min-width: 330px;
+        height: 235px;
+        max-height: 235px;  
+    }
+}

@@ -1,0 +1,487 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --nav-bg: transparent;
+  --nav-border: transparent;
+  --nav-shadow: none;
+  --chip-text: rgba(255, 255, 255, 0.55);
+  --chip-text-hover: #fff;
+  --chip-bg-hover: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+
+  --ps-color: #0070D1;
+  --xbox-color: #107C10;
+  --nintendo-color: #E4000F;
+  --neutral-color: #6B7280;
+  --accent-color: #8B5CF6;
+
+  --font: 'Outfit', 'Segoe UI', sans-serif;
+  --nav-radius: 0;
+  --chip-radius: 10px;
+}
+
+/* ─── NAV WRAPPER (controls positioning, never transitions directly) ─── */
+.nav-hud-wrapper {
+  position: fixed;
+  bottom: 32px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 9999;
+  pointer-events: none;
+  transition: none;
+}
+.nav-hud-wrapper.is-absolute {
+  position: absolute;
+  bottom: auto;
+}
+
+/* ─── GLASS CONTAINER ─── */
+.nav-hud {
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ─── CHIP ─── */
+.nav-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 40px;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: var(--chip-radius);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.322);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  color: black;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  will-change: transform, background;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              color 0.3s ease,
+              transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.35s ease;
+  transform: translateY(0) translateZ(0);
+  opacity: 0;
+  animation: chipEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.nav-chip:hover { transform: translateY(-2px) translateZ(0); color: var(--chip-text-hover); }
+.nav-chip:hover span, .nav-chip-with-drop:hover span, .nav-chip-more:hover span { transform: scale(1.04); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); display: inline-block; }
+.nav-chip:hover img, .nav-chip-with-drop:hover img, .nav-chip-more:hover img { transform: scale(1.04) translateZ(0); }
+.nav-chip:active { transform: translateY(0) translateZ(0); }
+
+/* platform hover fills */
+.nav-chip[data-platform="ps"]:hover { background: rgba(0, 112, 209, 0.2); box-shadow: 0 0 24px rgba(0, 112, 209, 0.15); }
+.nav-chip[data-platform="xbox"]:hover { background: rgba(16, 124, 16, 0.2); box-shadow: 0 0 24px rgba(16, 124, 16, 0.15); }
+.nav-chip[data-platform="nintendo"]:hover { background: rgba(228, 0, 15, 0.2); box-shadow: 0 0 24px rgba(228, 0, 15, 0.15); }
+.nav-chip[data-platform="neutral"]:hover { background: rgba(107, 114, 128, 0.75); color: #fff; box-shadow: 0 0 24px rgba(107, 114, 128, 0.15); }
+
+/* active/filled state */
+.nav-chip.active {
+  color: black;
+  transform: translateY(-2px) translateZ(0);
+}
+.nav-chip.active[data-platform="ps"] { background: var(--ps-color); box-shadow: 0 4px 20px rgba(0, 112, 209, 0.4); }
+.nav-chip.active[data-platform="xbox"] { background: var(--xbox-color); box-shadow: 0 4px 20px rgba(16, 124, 16, 0.4); }
+.nav-chip.active[data-platform="nintendo"] { background: var(--nintendo-color); box-shadow: 0 4px 20px rgba(228, 0, 15, 0.4); }
+.nav-chip.active[data-platform="neutral"] {  background: rgba(185, 185, 185, 0.479); box-shadow: 0 4px 20px rgba(107, 114, 128, 0.3); }
+
+/* ─── ICON ─── */
+.nav-chip svg, .nav-chip img {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  transform: translateZ(0);
+  image-rendering: -webkit-optimize-contrast;
+  filter: brightness(0);
+}
+.nav-chip:hover svg, .nav-chip:hover img {
+  filter: brightness(0) invert(1);
+  transform: scale(1.15) translateZ(0);
+}
+
+/* ─── ENTRANCE ─── */
+@keyframes chipEnter {
+  0%   { opacity: 0; transform: translateY(18px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.nav-chip:nth-child(1) { animation-delay: 80ms; }
+.nav-chip:nth-child(2) { animation-delay: 160ms; }
+.nav-chip:nth-child(3) { animation-delay: 240ms; }
+.nav-chip:nth-child(4) { animation-delay: 320ms; }
+.nav-chip:nth-child(5) { animation-delay: 400ms; }
+.nav-chip:nth-child(6) { animation-delay: 480ms; }
+.nav-chip:nth-child(7) { animation-delay: 560ms; }
+
+/* ─── GLOW DOT on active chip ─── */
+
+/* ─── SEPARATOR DIVIDER ─── */
+.nav-divider {
+  display: none;
+}
+
+/* ─── MORE / EXPANDER ─── */
+.nav-chip-more {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.322);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--chip-radius);
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 10px;
+  cursor: pointer;
+  will-change: transform, background;
+  color: var(--chip-text);
+  transition: color 0.3s, background 0.3s;
+  animation: chipEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 560ms forwards;
+  opacity: 0;
+}
+.nav-chip-more:hover { background: rgba(107, 114, 128, 0.75); color: #fff; }
+.nav-chip-more img, .nav-chip-more svg {
+  filter: brightness(0);
+  transition: filter 0.3s ease;
+}
+.nav-chip-more:hover img, .nav-chip-more:hover svg { filter: brightness(0) invert(1); }
+.nav-chip-more img.search-close-icon, .nav-chip-more svg.search-close-icon { filter: brightness(0) invert(1); }
+
+.more-dropdown {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  right: 0;
+  background: rgba(255, 255, 255, 0.322);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 6px;
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+}
+.more-dropdown .nav-chip {
+  animation: none;
+  opacity: 1;
+  white-space: nowrap;
+}
+.more-dropdown::after {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+/* ─── CHIP WITH DROPDOWN (Soporte) ─── */
+.nav-chip-with-drop {
+  cursor: pointer;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 40px;
+}
+.nav-chip-with-drop img {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  image-rendering: -webkit-optimize-contrast;
+  filter: brightness(0);
+  transition: filter 0.3s ease;
+}
+.nav-chip-with-drop:hover img { filter: brightness(0) invert(1); }
+.chevron-down {
+  transition: transform 0.25s ease;
+  opacity: 0.6;
+}
+.nav-chip-with-drop:hover .chevron-down {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+.chip-dropdown {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  background: rgba(255, 255, 255, 0.322);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: none;
+  min-width: 170px;
+  z-index: 10;
+}
+.chip-dropdown-indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  border-radius: 8px;
+  background: rgba(107, 114, 128, 0.75);
+  opacity: 0;
+  transition: top 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              height 0.2s ease,
+              opacity 0.15s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+.chip-dropdown .nav-chip {
+  animation: none;
+  opacity: 1;
+  width: 100%;
+  justify-content: flex-start;
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.chip-dropdown .nav-chip:hover {
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+  color: #fff;
+}
+.chip-dropdown::after {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+.nav-chip-with-drop:hover .chip-dropdown,
+.nav-chip-with-drop:focus-within .chip-dropdown {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+
+.nav-chip-more:hover .more-dropdown,
+.nav-chip-more:focus-within .more-dropdown {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+
+/* ─── SEARCH EXPANSION ─── */
+#navSearchWrapper {
+  display: flex;
+  align-items: center;
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: width 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              opacity 0.35s ease;
+  background: rgba(255, 255, 255, 0.322);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  height: 40px;
+  pointer-events: none;
+}
+#navSearchWrapper.active {
+  width: 280px;
+  opacity: 1;
+  pointer-events: all;
+}
+#navSearchWrapper input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  width: 100%;
+  padding: 0 14px;
+  pointer-events: all;
+  cursor: text;
+  caret-color: #fff;
+}
+#navSearchWrapper input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+.nav-platform-group, .nav-chip-with-drop {
+  transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
+}
+#navHud.search-active .nav-platform-group,
+#navHud.search-active .nav-chip-with-drop {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
+}
+
+/* ─── PLATFORM GROUP ─── */
+.nav-platform-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.322);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  height: 40px;
+  animation: chipEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 240ms forwards;
+  opacity: 0;
+}
+.nav-group-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  border-radius: 10px;
+  opacity: 0;
+  transition: left 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              width 0.25s ease,
+              opacity 0.2s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+.nav-group-indicator.ps { background: rgba(0, 112, 209, 0.85); }
+.nav-group-indicator.nintendo { background: rgba(228, 0, 15, 0.85); }
+.nav-group-indicator.xbox { background: rgba(16, 124, 16, 0.85); }
+
+.nav-chip-grouped:hover { color: #fff !important; }
+
+.nav-chip-grouped img, .nav-chip-grouped svg {
+  filter: brightness(0);
+  transition: filter 0.3s ease;
+}
+.nav-chip-grouped:hover img, .nav-chip-grouped:hover svg {
+  filter: brightness(0) invert(1);
+}
+
+.nav-chip-grouped {
+  position: relative;
+  background: transparent !important;
+  border: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  z-index: 1;
+  animation: none;
+  opacity: 1;
+  border-radius: 10px;
+}
+.nav-chip-grouped + .nav-chip-grouped {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+.nav-auth-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.322);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  height: 40px;
+  animation: chipEnter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 560ms forwards;
+  opacity: 0;
+}
+.nav-login-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  border-radius: 10px;
+  opacity: 0;
+  background: rgba(107, 114, 128, 0.75);
+  transition: left 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              width 0.25s ease,
+              opacity 0.2s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+.nav-auth-group .nav-chip-grouped {
+  padding: 0 12px;
+}
+.nav-cart-btn {
+  padding: 0 12px !important;
+}
+.nav-cart-btn:hover {
+  background: rgba(107, 114, 128, 0.75);
+  color: #fff;
+}
+.nav-chip-grouped:hover {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.nav-chip-grouped.active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ─── MOBILE ─── */
+@media (max-width: 700px) {
+  .nav-hud-wrapper { bottom: 16px; }
+  .nav-hud {
+    gap: 2px;
+    padding: 6px 8px;
+    border-radius: 32px;
+  }
+  .nav-chip, .nav-chip-grouped {
+    padding: 8px 12px;
+    font-size: 0;
+    gap: 0;
+  }
+  .nav-chip svg, .nav-chip-grouped svg { width: 22px; height: 22px; }
+  .nav-divider { display: none; }
+  .nav-platform-group { border-radius: 8px; }
+}
+
+@media (max-width: 480px) {
+  .nav-hud { gap: 0; padding: 4px 4px; }
+  .nav-chip, .nav-chip-grouped { padding: 8px 10px; }
+  .nav-chip svg, .nav-chip-grouped svg { width: 20px; height: 20px; }
+}

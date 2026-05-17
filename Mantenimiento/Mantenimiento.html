@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elder Black</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="../Imagenes/Logo__Empresa.png">
+    <link rel="stylesheet" href="../global.css">
+
+    <style>
+        body{
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  font-family: "Roboto Slab", serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+main{
+    flex: 1;
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+.parallax{
+    display: flex;
+    top: 0;
+    left: 0;
+    height: 76.8vh;
+    background-image: url(../Imagenes/mantenimiento.jpg);
+    background-repeat: no-repeat;
+    background-color: #525252;
+    background-size: cover;
+    font-size: 2rem;
+}
+
+.parallax div{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin-top: 20vh;
+    margin-left: 30%;
+    margin-right: 30%;
+}
+.parallax div h2{
+    margin-bottom: 165px;
+}
+    </style>
+    <link rel="stylesheet" href="../Navbar/navbar.css">
+</head>
+<body>
+
+
+    <main>
+        <div class="parallax-container">
+            <div class="parallax">
+                <div>
+                    <h1>ESTAMOS EN MANTENIMIENTO</h1>
+                    <h2>Lamentamos las molestias :(</h2>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer1">
+        <div class="container__footer1">
+            <nav class="container__contacto__links">
+                <a href="../Mantenimiento/Mantenimiento.html" class="contacto__links">Términos y condiciones</a>
+                <a href="../Mantenimiento/Mantenimiento.html" class="contacto__links">Política de privacidad</a>
+                <a href="../Mantenimiento/Mantenimiento.html" class="contacto__links">Programa de afiliación</a>
+                <a href="../Mantenimiento/Mantenimiento.html" class="contacto__links">Contacto</a>
+            </nav>
+        </div>
+        <div class="container__footer2">
+            <nav class="container__redes__links">
+                <a href="https://www.instagram.com/" target="_blank" class="redes__links instagram"><div class="fab fa-instagram"></div></a>
+                <a href="https://x.com/?lang=es" target="_blank" class="redes__links twitter"><div class="fab fa-x-twitter"></div></a>
+                <a href="https://www.facebook.com/login/?locale=es_ES" target="_blank" class="redes__links facebook"><div class="fab fa-facebook"></div></a>
+                <a href="https://www.youtube.com/" target="_blank" class="redes__links youtube"><div class="fab fa-youtube"></div></a>
+                <a href="https://discord.com/" target="_blank" class="redes__links discord"><div class="fab fa-discord"></div></a>
+            </nav>
+            <nav class="container__apps__links">
+                <a href="https://www.apple.com/es/app-store/" target="_blank" class="apps__links">Appstore</a>
+                <a href="https://play.google.com/store/games?hl=es&pli=1" target="_blank" class="apps__links">GooglePlay</a>
+            </nav>
+        </div>
+        <img src="../Imagenes/mantenimiento.gif" alt="">
+    </footer>
+    <footer class="footer2">
+        <hr class="hr__footer">
+        <div>
+            <p>Copyright © 2024 Elder Black - Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+<nav class="nav-hud-wrapper" id="navHudWrapper" aria-label="Main navigation">
+  <div class="nav-hud" id="navHud" role="menubar">
+    <a class="nav-chip" data-platform="neutral" href="../index.html" role="menuitem">
+      <img src="../Imagenes/Iconos-menu/Home-icon.png" width="20" height="20" alt="" style="width:20px;height:20px">
+      <span>Inicio</span>
+    </a>
+    <div class="nav-platform-group" role="group" aria-label="Game Platforms">
+      <div class="nav-group-indicator" aria-hidden="true"></div>
+      <a class="nav-chip nav-chip-grouped" data-platform="ps" href="../Play-Station/PlayStation.html" role="menuitem">
+        <img src="../Imagenes/Iconos-menu/Play-icon.png" width="20" height="20" alt="" style="width:20px;height:20px">
+        <span>PlayStation</span>
+      </a>
+      <a class="nav-chip nav-chip-grouped" data-platform="nintendo" href="../Nintendo/Nintendo.html" role="menuitem">
+        <img src="../Imagenes/Iconos-menu/Nintendo-icon.png" width="20" height="20" alt="" style="width:20px;height:20px">
+        <span>Nintendo</span>
+      </a>
+      <a class="nav-chip nav-chip-grouped" data-platform="xbox" href="../Xbox/Xbox.html" role="menuitem">
+        <img src="../Imagenes/Iconos-menu/Xbox-icon.png" width="20" height="20" alt="" style="width:20px;height:20px">
+        <span>Xbox</span>
+      </a>
+    </div>
+    <div class="nav-divider" aria-hidden="true"></div>
+    <div id="navSearchWrapper">
+      <input type="text" id="navSearchInput" placeholder="BUSCAR JUEGO..." autocomplete="off" aria-label="Search games">
+    </div>
+    <div class="nav-chip nav-chip-with-drop" data-platform="neutral" role="menuitem" tabindex="0">
+      <span>Soporte</span>
+      <svg class="chevron-down" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      <div class="chip-dropdown">
+        <div class="chip-dropdown-indicator" aria-hidden="true"></div>
+        <a class="nav-chip" data-platform="neutral" href="../Mantenimiento/Mantenimiento.html">Tendencias</a>
+        <a class="nav-chip" data-platform="neutral" href="../Mantenimiento/Mantenimiento.html">Reservas</a>
+        <a class="nav-chip" data-platform="neutral" href="../Mantenimiento/Mantenimiento.html">Próximas Salidas</a>
+        <a class="nav-chip" data-platform="neutral" href="../Mantenimiento/Mantenimiento.html">Soporte 24/7</a>
+      </div>
+    </div>
+    <div class="nav-chip-more" role="menuitem" tabindex="0" aria-label="Buscar">
+      <img src="../Imagenes/Iconos-menu/Search-icon.png" width="20" height="20" alt="" style="transform:translateZ(0);flex-shrink:0;width:20px;height:20px">
+    </div>
+    <div class="nav-auth-group nav-login-group" role="group" aria-label="Auth">
+      <div class="nav-login-indicator" aria-hidden="true"></div>
+      <a class="nav-chip nav-chip-grouped" data-platform="neutral" href="../Login/Login.html" role="menuitem">
+        <img src="../Imagenes/Iconos-menu/Usuario-icon.png" width="20" height="20" alt="" style="transform:translateZ(0)">
+        <span>Login</span>
+      </a>
+      <a class="nav-chip nav-chip-grouped nav-cart-btn" data-platform="neutral" href="../Mantenimiento/Mantenimiento.html" role="menuitem">
+        <img src="../Imagenes/Iconos-menu/carrito-icon.png" width="20" height="20" alt="" style="transform:translateZ(0);flex-shrink:0">
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script src="../Navbar/navbar.js" defer></script>
+
+</body>
+</html>
